@@ -1,0 +1,12 @@
+
+/* loyout */
+#layout-vessel {
+    width: 100vw;
+    height: 100vh;
+}
+
+/* 进度条样式 */
+#nprogress .bar {
+    background: var(--nprogress-color) !important;
+    height: var(--nprogress-height);
+}

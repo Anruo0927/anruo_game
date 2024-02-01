@@ -1,0 +1,68 @@
+.custom-context-menu {
+  display: none;
+  position: absolute;
+  background: #212121; /* 深色背景 */
+  border: 1px solid #2e3134;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* 添加阴影效果 */
+  padding: 0;
+  z-index: 1000;
+}
+
+.custom-context-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.custom-context-menu li {
+  cursor: pointer;
+  transition: background-color 0.3s ease; /* 添加过渡效果 */
+}
+
+.custom-context-menu a {
+  display: block;
+  padding: 13px 18px;
+  color: #fff; /* 文字颜色 */
+  font-size: 14px; /* 字号 */
+  text-decoration: none;
+}
+
+.custom-context-menu a:hover {
+  background-color: #383838; /* 鼠标悬停颜色 */
+}
+
+.custom-context-menu i {
+  margin-right: 10px;
+  font-size: 18px; /* 图标大小 */
+}
+
+/* 添加动画效果 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* 图标样式 */
+.fa-cog:before {
+  content: "\f013";
+}
+.fa-user:before {
+  content: "\f007";
+}
+.fa-sign-out-alt:before {
+  content: "\f2f5";
+}

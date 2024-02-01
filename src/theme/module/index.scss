@@ -1,0 +1,17 @@
+/* 定义全局css常量 */
+:root {
+    --theme-color: #eee;
+    --nprogress-color: #409eff;
+    --nprogress-height: 2px;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--theme-color);
+}
+
+/* 引入全局样式 */
+@import './layout.scss';
+@import './right-menu.scss';
