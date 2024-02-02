@@ -1,7 +1,7 @@
 <template>
   <div id="contextMenu" class="custom-context-menu">
     <ul>
-      <li v-for="(item, index) in menuData" :key="index" @click="handleDrawer">
+      <li v-for="(item, index) in menuData" :key="index" @click="handleDrawer(item)">
         <a><i :class="`iconfont icon-${item.icon}`"></i> {{ item.label }}</a>
       </li>
     </ul>
@@ -10,11 +10,17 @@
 
 <script>
 export default {
+  props: {
+    drawerStatus: {
+      type: Boolean,
+      default: () => false,
+    },
+  },
   data() {
     return {
       menuData: [
         {
-          label: "主题设置",
+          label: "布局配置",
           icon: "skin",
           value: "skin",
         },
@@ -34,10 +40,15 @@ export default {
   },
   methods: {
     // 打开配置弹窗
-    handleDrawer(){
-      this.$emit('handelDrawer')
+    handleDrawer(item) {
+      if(item.value === 'skin'){
+        this.$emit("handelDrawer");
+      }
     },
     showContextMenu(event) {
+      if(this.drawerStatus){
+        return
+      }
       event.preventDefault(); // 阻止默认右键菜单的弹出
 
       // 获取浏览器窗口的宽度和高度

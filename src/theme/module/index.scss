@@ -7,9 +7,13 @@
 
 html,
 body {
+    height: 100%;
     margin: 0;
     padding: 0;
     background-color: var(--theme-color);
+    overflow: hidden;
+    -webkit-user-select: none;
+    user-select: none
 }
 
 /* 引入全局样式 */

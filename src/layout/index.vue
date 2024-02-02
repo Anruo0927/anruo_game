@@ -1,9 +1,9 @@
 <template>
   <div id="layout-vessel">
     <!-- 主题弹窗 -->
-    <ConfigDrawer ref="configDrawerRef" />
+    <ConfigDrawer :drawerStatus="drawerStatus" @handleClose="handleClose"  ref="configDrawerRef" />
     <!-- 右击菜单 -->
-    <RightMenu @handelDrawer="handelDrawer" />
+    <RightMenu :drawerStatus="drawerStatus" @handelDrawer="handelDrawer" />
   </div>
 </template>
 
@@ -11,11 +11,19 @@
 import ConfigDrawer from "./components/configDrawer/index.vue";
 import RightMenu from "./components/rightMenu/index.vue";
 export default {
+  data(){
+    return {
+      drawerStatus:false
+    }
+  },
   components: { RightMenu, ConfigDrawer },
   methods: {
     handelDrawer() {
-      this.$refs.configDrawerRef.handelDrawer();
+      this.drawerStatus = true
     },
+    handleClose(){
+      this.drawerStatus = false
+    }
   },
 };
 </script>

@@ -1,16 +1,19 @@
 <template>
   <div id="app">
-    <canvas id="canvas" v-if="store.getters.config.isSpecialEffects"> </canvas>
+    <canvas id="canvas-special-effects" v-if="store.getters.config.isSpecialEffects"> </canvas>
+    <BackGround />
     <router-view />
   </div>
 </template>
 <script>
+import BackGround from "@/layout/background/index.vue";
 import config from "@/config/index";
 export default {
+  components: { BackGround },
   data() {
     return {
       config,
-      store:this.$store
+      store: this.$store,
     };
   },
   watch: {
@@ -50,5 +53,4 @@ export default {
 };
 </script>
 
-<style>
-</style>
+<style></style>

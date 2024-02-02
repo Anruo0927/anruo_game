@@ -8,7 +8,7 @@
       return 
     }
     // 获取画布
-    var canvas = document.querySelector("#canvas");
+    var canvas = document.getElementById("canvas-special-effects");
     // console.log(canvas);
     var ctx = canvas.getContext("2d");
 

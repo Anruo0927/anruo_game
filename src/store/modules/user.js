@@ -56,7 +56,7 @@ const user = {
         }
         getInfo().then(res => {
           const user = res.user
-          console.log(user)
+          // console.log(user)
           resolve(res)
         }).catch(error => {
           reject(error)

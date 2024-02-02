@@ -1,4 +1,4 @@
-import { getStore, setStore, clearStore } from "@/utils/store";
+import { getStore, setStore, removeStore } from "@/utils/store";
 import website from "@/config/website";
 import config from "@/config/index";
 const user = {
@@ -20,6 +20,14 @@ const user = {
     SET_CONFIG: (state, config) => {
       state.config = config;
       setStore({
+        name: "config",
+        content: state.config,
+        type: "session",
+      });
+    },
+    REMOVE_CONFIG:(state) => {
+      state.config = config;
+      removeStore({
         name: "config",
         content: state.config,
         type: "session",

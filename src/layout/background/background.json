@@ -1,0 +1,22 @@
+[
+    {
+        "type":0,
+        "name":"深色",
+        "children":[
+            {
+                "label":"星空线条",
+                "value":"netsBlack"
+            }
+        ]
+    },
+    {
+        "type":1,
+        "name":"浅色",
+        "children":[
+            {
+                "label":"白底线条",
+                "value":"netsParticle"
+            }
+        ]
+    }
+]

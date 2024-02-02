@@ -1,4 +1,6 @@
 export default {
+  isPureColor:true,//是否是纯色主题
+  background:'netsBlack',
   themeColor: "#eee", //全局主题色
   isNprogress: true, //是否展示进度条
   nprogressColor: "#409eff", // 进度条颜色
