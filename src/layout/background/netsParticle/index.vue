@@ -1,5 +1,5 @@
 <template>
-  <article id="container">
+  <article id="nets-particle-container">
     <canvas id="nets-particle-canvas"></canvas>
   </article>
 </template>
@@ -149,7 +149,7 @@ export default {
 </script>
 
 <style scoped>
-#nets-black-container {
+#nets-particle-container {
   width: 100%;
   height: 100%;
   background-color: #f1f2f0;

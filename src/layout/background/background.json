@@ -6,6 +6,10 @@
             {
                 "label":"星空线条",
                 "value":"netsBlack"
+            },
+            {
+                "label":"霓虹落雨",
+                "value":"coolRain"
             }
         ]
     },
@@ -16,6 +20,10 @@
             {
                 "label":"白底线条",
                 "value":"netsParticle"
+            },
+            {
+                "label":"机械线条",
+                "value":"mechanicalGrass"
             }
         ]
     }
