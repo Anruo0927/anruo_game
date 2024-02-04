@@ -1,6 +1,6 @@
 <template>
   <el-drawer
-    title="主题配置"
+    :title="$t('config.configDrawer.themeTitle')"
     size="260px"
     :visible.sync="drawerStatus"
     :before-close="handleClose"
@@ -9,9 +9,9 @@
   >
     <el-scrollbar class="layout-breadcrumb-seting-bar">
       <!-- 全局主题 -->
-      <el-divider content-position="left">主题背景</el-divider>
+      <el-divider content-position="left">{{ $t('config.configDrawer.themeBackground') }}</el-divider>
       <div class="layout-breadcrumb-seting-bar-flex">
-        <div class="layout-breadcrumb-seting-bar-flex-label">是否纯色主题</div>
+        <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('config.configDrawer.isPureColor') }}</div>
         <div class="layout-breadcrumb-seting-bar-flex-value">
           <el-switch
             v-model="getThemeConfig.isPureColor"
@@ -24,7 +24,7 @@
       </div>
       <template v-if="getThemeConfig.isPureColor">
         <div class="layout-breadcrumb-seting-bar-flex">
-          <div class="layout-breadcrumb-seting-bar-flex-label">背景色</div>
+          <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('config.configDrawer.themeColor') }}</div>
           <div class="layout-breadcrumb-seting-bar-flex-value">
             <el-color-picker
               v-model="getThemeConfig.themeColor"
@@ -34,9 +34,9 @@
           </div>
         </div>
 
-        <el-divider content-position="left">鼠标特效</el-divider>
+        <el-divider content-position="left">{{ $t('config.configDrawer.mouseEffectTitle') }}</el-divider>
         <div class="layout-breadcrumb-seting-bar-flex">
-          <div class="layout-breadcrumb-seting-bar-flex-label">是否开启</div>
+          <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('config.configDrawer.isSpecialEffects') }}</div>
           <div class="layout-breadcrumb-seting-bar-flex-value">
             <el-switch
               v-model="getThemeConfig.isSpecialEffects"
@@ -49,8 +49,8 @@
         </div>
         <div class="layout-breadcrumb-seting-bar-flex">
           <div class="layout-breadcrumb-seting-bar-flex-label">
-            <p>特效配色</p>
-            <el-tooltip effect="dark" content="添加配色,最多12种颜色">
+            <p>{{ $t('config.configDrawer.specialEffectsColor') }}</p>
+            <el-tooltip effect="dark" :content="$t('config.configDrawer.specialEffectsColorSeconds1')">
               <el-button
                 type="text"
                 @click="specialEffectsColorChange('+')"
@@ -59,7 +59,7 @@
                 >+</el-button
               >
             </el-tooltip>
-            <el-tooltip effect="dark" content="减少配色,最多1种颜色">
+            <el-tooltip effect="dark" :content="$t('config.configDrawer.specialEffectsColorSeconds2')">
               <el-button
                 type="text"
                 @click="specialEffectsColorChange('-')"
@@ -83,9 +83,9 @@
           </div>
         </div>
 
-        <el-divider content-position="left">进度条</el-divider>
+        <el-divider content-position="left">{{ $t('config.configDrawer.progressBarTitle') }}</el-divider>
         <div class="layout-breadcrumb-seting-bar-flex">
-          <div class="layout-breadcrumb-seting-bar-flex-label">是否显示</div>
+          <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('config.configDrawer.isNprogress') }}</div>
           <div class="layout-breadcrumb-seting-bar-flex-value">
             <el-switch
               v-model="getThemeConfig.isNprogress"
@@ -97,7 +97,7 @@
           </div>
         </div>
         <div class="layout-breadcrumb-seting-bar-flex">
-          <div class="layout-breadcrumb-seting-bar-flex-label">颜色</div>
+          <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('config.configDrawer.nprogressColor') }}</div>
           <div class="layout-breadcrumb-seting-bar-flex-value">
             <el-color-picker
               v-model="getThemeConfig.nprogressColor"
@@ -107,7 +107,7 @@
           </div>
         </div>
         <div class="layout-breadcrumb-seting-bar-flex">
-          <div class="layout-breadcrumb-seting-bar-flex-label">大小</div>
+          <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('config.configDrawer.nprogressHeight') }}</div>
           <div class="layout-breadcrumb-seting-bar-flex-value">
             <el-input-number
               size="small"
@@ -147,6 +147,17 @@
         </div>
       </template>
 
+      <el-divider content-position="left">{{ $t('config.configDrawer.i18nTitle') }}</el-divider>
+      <div class="layout-breadcrumb-seting-bar-flex">
+          <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('config.configDrawer.language') }}</div>
+          <div class="layout-breadcrumb-seting-bar-flex-value">
+            <el-select size="small" v-model="language" @change="languageChange">
+              <el-option v-for="(item,index) in $t('config.languageData')" :key="index" :label="item.label" :value="item.value">
+              </el-option>
+            </el-select>
+          </div>
+        </div>
+
       <div class="copy-config">
         <!-- <el-alert title="" type="warning" :closable="false"> </el-alert> -->
         <el-button
@@ -156,7 +167,7 @@
           type="info"
           @click="onResetConfigClick"
         >
-          恢复默认
+          {{ $t('config.configDrawer.btn1') }}
         </el-button>
       </div>
     </el-scrollbar>
@@ -166,7 +177,7 @@
 <script>
 import { getStore, setStore, clearStore } from "@/utils/store";
 import { getLightColor, getDarkColor } from "@/utils/theme";
-import backgroundJson from "@/layout/background/background.json";
+// import backgroundJson from "@/layout/background/background.json";
 export default {
   props: {
     drawerStatus: {
@@ -177,14 +188,16 @@ export default {
   data() {
     return {
       getThemeConfig: JSON.parse(JSON.stringify(this.$store.getters.config)),
+      language: this.$store.getters.language,
+      // ['zh-CN','en-US','ja-JP','zh-TW']
       nprogressHeight: 0,
-      backgroundJson,
+      backgroundJson:this.$t('config.configDrawer.imageData'),
     };
   },
   created() {
     this.backgroundJson.forEach((e) => {
       e.children.forEach((el) => {
-        el["url"] = require(`@/assets/background/${el.label}.png`);
+        el["url"] = require(`@/assets/background/${el.value}.png`);
       });
     });
   },
@@ -253,6 +266,10 @@ export default {
     configHandle() {
       this.$store.commit("SET_CONFIG", this.getThemeConfig);
     },
+    languageChange(){
+      this.$store.commit("SET_LANGUAGE", this.language);
+      window.location.reload();
+    }
   },
 };
 </script>

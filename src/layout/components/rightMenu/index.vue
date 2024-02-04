@@ -24,13 +24,13 @@ export default {
     return {
       menuData: [
         {
-          label: "布局配置",
+          label: this.$t('config.rightMenu.title1'),
           icon: "skin",
           value: "skin",
         },
         {
-          label: this.$store.getters.useConfig.isInside ? "内部程序" : "五子棋",
-          icon: "lock",
+          label: this.$store.getters.useConfig.isInside ? this.$t('config.rightMenu.title2') : this.$t('config.rightMenu.title3'),
+          icon: this.$store.getters.useConfig.isInside?"lock":"smile-fill",
           value: this.$store.getters.useConfig.isInside ? "system" : "gomoku",
         },
       ],
