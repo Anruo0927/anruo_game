@@ -16,9 +16,9 @@ const routes = [
       {
         path: "/",
         component: () => import("../views/dashboard"),
-        name: "小说,小说网,最新热门小说",
+        name: "Anruo's game",
         meta: {
-          title: "小说,小说网,最新热门小说",
+          title: "Anruo's game",
           icon: "s-home",
           routerRoles: false,
         },
