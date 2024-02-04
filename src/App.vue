@@ -1,18 +1,16 @@
 <template>
   <div id="app">
-    <canvas id="canvas-special-effects" v-if="store.getters.config.isSpecialEffects"> </canvas>
-    <BackGround />
     <router-view />
   </div>
 </template>
 <script>
-import BackGround from "@/layout/background/index.vue";
 import config from "@/config/index";
+import useConfig from "@/config/useConfig";
 export default {
-  components: { BackGround },
   data() {
     return {
       config,
+      useConfig,
       store: this.$store,
     };
   },
@@ -22,6 +20,7 @@ export default {
   created() {
     this.i18nHandle(this.$i18n.locale);
     this.configHandle();
+    this.useConfigHandle()
   },
   mounted() {},
   methods: {
@@ -49,6 +48,12 @@ export default {
         this.$store.getters.config ? this.$store.getters.config : this.config
       );
     },
+    useConfigHandle(){
+      this.$store.commit(
+        "SET_USECONFIG",
+        this.$store.getters.useConfig ? this.$store.getters.useConfig : this.useConfig
+      );
+    }
   },
 };
 </script>

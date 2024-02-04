@@ -1,7 +1,11 @@
 <template>
   <div id="contextMenu" class="custom-context-menu">
     <ul>
-      <li v-for="(item, index) in menuData" :key="index" @click="handleDrawer(item)">
+      <li
+        v-for="(item, index) in menuData"
+        :key="index"
+        @click="handleDrawer(item)"
+      >
         <a><i :class="`iconfont icon-${item.icon}`"></i> {{ item.label }}</a>
       </li>
     </ul>
@@ -25,9 +29,9 @@ export default {
           value: "skin",
         },
         {
-          label: "解锁程序",
+          label: this.$store.getters.useConfig.isInside ? "内部程序" : "五子棋",
           icon: "lock",
-          value: "lock",
+          value: this.$store.getters.useConfig.isInside ? "system" : "gomoku",
         },
       ],
     };
@@ -41,13 +45,20 @@ export default {
   methods: {
     // 打开配置弹窗
     handleDrawer(item) {
-      if(item.value === 'skin'){
-        this.$emit("handelDrawer");
+      switch (item.value) {
+        case "skin":
+          this.$emit("handelDrawer");
+          break;
+        case "gomoku":
+          this.$router.push("/gomoku");
+          break;
+        case "system":
+          this.$router.push("/system");
       }
     },
     showContextMenu(event) {
-      if(this.drawerStatus){
-        return
+      if (this.drawerStatus) {
+        return;
       }
       event.preventDefault(); // 阻止默认右键菜单的弹出
 

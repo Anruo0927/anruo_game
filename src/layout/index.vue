@@ -1,22 +1,28 @@
 <template>
-  <div id="layout-vessel">
+  <div id="layout-vessel" style="position: relative;">
     <!-- 主题弹窗 -->
     <ConfigDrawer :drawerStatus="drawerStatus" @handleClose="handleClose"  ref="configDrawerRef" />
     <!-- 右击菜单 -->
     <RightMenu :drawerStatus="drawerStatus" @handelDrawer="handelDrawer" />
+    
+    <canvas id="canvas-special-effects" v-if="store.getters.config.isSpecialEffects"> </canvas>
+    <BackGround />
+    <router-view style="position: absolute;top:0;left:0" />
   </div>
 </template>
 
 <script>
 import ConfigDrawer from "./components/configDrawer/index.vue";
 import RightMenu from "./components/rightMenu/index.vue";
+import BackGround from "@/layout/background/index.vue";
 export default {
   data(){
     return {
-      drawerStatus:false
+      drawerStatus:false,
+      store: this.$store
     }
   },
-  components: { RightMenu, ConfigDrawer },
+  components: { RightMenu, ConfigDrawer,BackGround },
   methods: {
     handelDrawer() {
       this.drawerStatus = true

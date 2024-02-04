@@ -20,7 +20,25 @@ const routes = [
         meta: {
           title: "小说,小说网,最新热门小说",
           icon: "s-home",
-          routerRoles:false
+          routerRoles: false,
+        },
+      },
+      {
+        path: "/gomoku",
+        component: () => import("../views/gomoku"),
+        name: "五子棋",
+        meta: {
+          title: "五子棋",
+          routerRoles: false,
+        },
+      },
+      {
+        path: "/system",
+        name: "system",
+        component: () => import("../views/system"),
+        meta: {
+          title: "内部页",
+          routerRoles: false,
         },
       },
     ],
