@@ -29,7 +29,7 @@ export default {
           value: "skin",
         },
         {
-          label: this.$store.getters.useConfig.isInside ? this.$t('config.rightMenu.title2') : this.$t('config.rightMenu.title3'),
+          label: this.$store.getters.useConfig.isInside ? this.$t('config.rightMenu.title3') : this.$t('config.rightMenu.title2'),
           icon: this.$store.getters.useConfig.isInside?"lock":"smile-fill",
           value: this.$store.getters.useConfig.isInside ? "system" : "gomoku",
         },
