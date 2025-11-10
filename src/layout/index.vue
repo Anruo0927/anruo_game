@@ -7,7 +7,7 @@
     
     <canvas id="canvas-special-effects" v-if="store.getters.config.isSpecialEffects"> </canvas>
     <BackGround />
-    <router-view style="position: absolute;top:0;left:0" />
+    <router-view style="position: absolute;top:0;left:0;width:100vw" />
   </div>
 </template>
 

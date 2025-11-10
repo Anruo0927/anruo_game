@@ -1,0 +1,16 @@
+{
+  "id": "4584371",
+  "name": "Anruos icon",
+  "font_family": "iconfont",
+  "css_prefix_text": "anruo-icon-",
+  "description": "为Anruo's game项目提供服务",
+  "glyphs": [
+    {
+      "icon_id": "591955",
+      "name": "location",
+      "font_class": "location",
+      "unicode": "e624",
+      "unicode_decimal": 58916
+    }
+  ]
+}

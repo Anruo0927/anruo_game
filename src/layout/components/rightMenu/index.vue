@@ -32,7 +32,7 @@ export default {
           label: this.$store.getters.useConfig.isInside ? this.$t('config.rightMenu.title3') : this.$t('config.rightMenu.title2'),
           icon: this.$store.getters.useConfig.isInside?"lock":"smile-fill",
           value: this.$store.getters.useConfig.isInside ? "system" : "gomoku",
-        },
+        }
       ],
     };
   },
@@ -54,6 +54,8 @@ export default {
           break;
         case "system":
           this.$router.push("/system");
+        case "customization":
+          this.$router.push("/customization");
       }
     },
     showContextMenu(event) {

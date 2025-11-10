@@ -1,5 +1,8 @@
 <template>
-  <div
+  <div>
+    <Navigation />
+  </div>
+  <!-- <div
     id="divx"
     style="
       width: 1000px;
@@ -23,11 +26,16 @@
       觉得这个盒子耽误事儿，可以点右上角干掉！
     </h2>
     <p style="text-align: center; color: red">正在开发中。。。</p>
-  </div>
+  </div> -->
 </template>
 
 <script>
+import Navigation from "./components/navigation.vue";
 export default {
+  components: { Navigation },
+  data() {
+    return {};
+  },
   methods: {
     handleDivX() {
       var element = document.getElementById("divx");

@@ -14,6 +14,7 @@ Vue.use(ElementUI, {
   i18n: (key, value) => i18n.t(key, value),
 });
 
+import './assets/anruo_iconfont/iconfont.css'
 import "@/assets/iconfont/AntDesign/iconfont.css";
 
 // 全局样式配置

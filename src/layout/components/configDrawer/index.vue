@@ -177,6 +177,7 @@
 <script>
 import { getStore, setStore, clearStore } from "@/utils/store";
 import { getLightColor, getDarkColor } from "@/utils/theme";
+import { isLightColor, rgbToHex, hexToRgb } from "@/utils/color"
 // import backgroundJson from "@/layout/background/background.json";
 export default {
   props: {
@@ -264,6 +265,42 @@ export default {
       window.location.reload();
     },
     configHandle() {
+      if(this.getThemeConfig.isPureColor){
+        // 如果是纯色的情况
+        if(isLightColor(this.getThemeConfig.themeColor)){
+          // 浅色系
+          this.getThemeConfig.themeColorGroup.navigationBackground = 'rgb(204, 204, 204,0.5)'
+          this.getThemeConfig.themeColorGroup.navigationColor = 'rgb(51, 51, 51)'
+          this.getThemeConfig.themeColorGroup.SecNavigationBackground = 'rgb(255, 255, 255, 1)'
+          this.getThemeConfig.themeColorGroup.SecNavigationColor = 'rgb(0, 0, 0)'
+        }else{
+          // 深色系
+          this.getThemeConfig.themeColorGroup.navigationBackground = 'rgb(51, 51, 51,0.5)'
+          this.getThemeConfig.themeColorGroup.navigationColor = 'rgb(204, 204, 204)'
+          this.getThemeConfig.themeColorGroup.SecNavigationBackground = 'rgb(0, 0, 0, 1)'
+          this.getThemeConfig.themeColorGroup.SecNavigationColor = 'rgb(255, 255, 255)'
+        }
+      }else{
+          // 如果是动态背景的情况
+          this.backgroundJson.map((e)=>{
+            let index = e.children.findIndex((el)=>el.value === this.getThemeConfig.background)
+            if(index !== -1){
+              if(e.type == 1){
+                // 浅色系
+                this.getThemeConfig.themeColorGroup.navigationBackground = 'rgb(204, 204, 204,0.5)'
+                this.getThemeConfig.themeColorGroup.navigationColor = 'rgb(51, 51, 51)'
+                this.getThemeConfig.themeColorGroup.SecNavigationBackground = 'rgb(255, 255, 255, 1)'
+                this.getThemeConfig.themeColorGroup.SecNavigationColor = 'rgb(0, 0, 0)'
+              }else{
+                // 深色系
+                this.getThemeConfig.themeColorGroup.navigationBackground = 'rgb(51, 51, 51,0.5)'
+                this.getThemeConfig.themeColorGroup.navigationColor = 'rgb(204, 204, 204)'
+                this.getThemeConfig.themeColorGroup.SecNavigationBackground = 'rgb(0, 0, 0, 1)'
+                this.getThemeConfig.themeColorGroup.SecNavigationColor = 'rgb(255, 255, 255)'
+              }
+            }
+          })
+      }
       this.$store.commit("SET_CONFIG", this.getThemeConfig);
     },
     languageChange(){
