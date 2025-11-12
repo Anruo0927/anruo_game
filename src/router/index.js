@@ -167,6 +167,16 @@ const routes = [
   //   component: () => import("../views/adjunction/culturalManagement"),
   // },
   {
+    path: "/rocom",
+    name: "rocom",
+    component: () => import("../views/contentList/rocom"),
+  },
+  {
+    path: "/rocom/clxy",
+    name: "clxy",
+    component: () => import("../views/contentList/rocom/clxy"),
+  },
+  {
     path: "/404",
     name: "404",
     component: () => import("../views/404"),

@@ -18,16 +18,27 @@
         backgroundColor: SecNavigationBackground,
         color: SecNavigationColor,
       }"
+      v-if="false"
     >
-      xxx
+      
+    </div>
+    <div
+      class="nav-content"
+      :style="{
+        backgroundColor: SecNavigationBackground,
+        color: SecNavigationColor,
+      }"
+    >
+      <Rocom />
     </div>
   </div>
 </template>
 
 <script>
 import Loaction from "./location.vue";
+import Rocom from "@/views/contentList/index.vue"
 export default {
-  components: { Loaction },
+  components: { Loaction, Rocom },
   data() {
     return {
       navigationBackground:
@@ -77,6 +88,10 @@ export default {
   .nav-query {
     height: 108px;
   }
+  .nav-content{
+    width: 100%;
+    height: calc(100vh - 40px);
+  }
 }
 
 @media screen and (max-width: 1200px) and (min-width: 990px) {
@@ -109,6 +124,10 @@ export default {
   .nav-query {
     height: 60px;
   }
+  .nav-content{
+    width: 100%;
+    height: calc(100vh - 40px);
+  }
 }
 
 @media screen and (max-width: 990px) and (min-width: 768px) {
@@ -127,6 +146,10 @@ export default {
   }
   .nav-query {
     height: 60px;
+  }
+  .nav-content{
+    width: 100%;
+    height: calc(100vh - 40px);
   }
 }
 </style>

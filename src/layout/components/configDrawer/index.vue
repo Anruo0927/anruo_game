@@ -267,6 +267,7 @@ export default {
     configHandle() {
       if(this.getThemeConfig.isPureColor){
         // 如果是纯色的情况
+        console.log(isLightColor(this.getThemeConfig.themeColor),'xxxxccc')
         if(isLightColor(this.getThemeConfig.themeColor)){
           // 浅色系
           this.getThemeConfig.themeColorGroup.navigationBackground = 'rgb(204, 204, 204,0.5)'

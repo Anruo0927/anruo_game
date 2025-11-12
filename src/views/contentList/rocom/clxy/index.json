@@ -1,0 +1,84 @@
+[
+    {
+        "label": "矿石",
+        "value": "ks",
+        "children": [
+            {
+                "label": "黄石榴石",
+                "value": "hsls",
+                "status": false,
+                "children": []
+            },
+            {
+                "label": "黑晶琉璃",
+                "value": "hjll",
+                "status": false,
+                "children": []
+            },
+            {
+                "label": "紫莲刚玉",
+                "value": "zlgy",
+                "status": false,
+                "children": []
+            },
+            {
+                "label": "蓝晶碧玺",
+                "value": "ljbx",
+                "status": false,
+                "children": []
+            }
+        ]
+    },
+    {
+        "label": "眠枭庇护所",
+        "value": "mxbhsfmsd",
+        "children": [
+            {
+                "label": "风眠省-大",
+                "value": "mxbhsfmsd",
+                "status": false,
+                "children": []
+            },
+            {
+                "label": "风眠省-小",
+                "value": "mxbhsfmsx",
+                "status": false,
+                "children": []
+            },
+            {
+                "label": "洛克里安-大",
+                "value": "mxbhslklad",
+                "status": false,
+                "children": []
+            },
+            {
+                "label": "洛克里安-小",
+                "value": "mxbhslklax",
+                "status": false,
+                "children": []
+            }
+        ]
+    },
+    {
+        "label": "眠枭之星",
+        "value": "mxzxl",
+        "children": [
+            {
+                "label": "眠枭之星-蓝",
+                "value": "mxzxl",
+                "status": false,
+                "children": []
+            },
+            {
+                "label": "眠枭之星-黄",
+                "value": "mxzxh",
+                "status": false,
+                "children": []
+            }
+        ]
+    },
+    {
+        "label": "精灵球材料",
+        "value": "jlqcl"
+    }
+]

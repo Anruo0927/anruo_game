@@ -1,0 +1,418 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    overflow: hidden;
+}
+
+#app {
+    height: 100vh;
+    width: 100vw;
+    background: #1a1a2e;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.canvas-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+#gameCanvas {
+    display: block;
+    background: #1e3a5f;
+    max-width: 100%;
+    max-height: 100%;
+    cursor: grab;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    image-rendering: pixelated;
+}
+
+.controls {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+}
+
+.controls div {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 10px;
+}
+
+.controls i::after {
+    position: absolute;
+    /* 绝对定位 */
+    top: 100%;
+    /* 位于原始元素的下方 */
+    left: 0px;
+    /* 与原始元素左对齐 */
+    white-space: nowrap;
+    /* 防止文本换行 */
+    opacity: 0;
+    /* 初始时不可见 */
+    transition: opacity 0.3s;
+    /* 平滑过渡效果 */
+    color: rgb(255, 255, 255);
+    font-size: 16px;
+}
+
+.controls .el-icon-circle-plus-outline::after {
+    left: -10px;
+    content: "Zoom In";
+    /* 定义要显示的文字 */
+}
+
+.controls .el-icon-remove-outline::after {
+    left: -16px;
+    content: "Zoom Out";
+    /* 定义要显示的文字 */
+}
+
+.controls .el-icon-refresh-right::after {
+    content: "Reset";
+    /* 定义要显示的文字 */
+}
+
+.controls .el-icon-full-screen::after {
+    left: -24px;
+    content: "Full Screen";
+    /* 定义要显示的文字 */
+}
+
+.controls .el-icon-scissors::after {
+    content: "Lines";
+    /* 定义要显示的文字 */
+}
+
+.controls i:hover::after {
+    opacity: 1;
+    /* 鼠标悬浮时变为可见 */
+    transition: opacity 0.4s ease-in-out 1.2s, visibility 0s linear 2s;
+}
+
+.controls i {
+    font-size: 40px;
+    color: rgba(255, 204, 0, 0.6);
+    position: relative;
+}
+
+.controls i:hover {
+    color: rgba(255, 204, 0, 1);
+    cursor: pointer;
+}
+
+.info {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    display: flex;
+}
+
+.zoom-level,
+.resolution-info {
+    color: white;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    margin-left: 10px;
+}
+
+.resolution-info {
+    color: #ffcc00;
+    font-weight: bold;
+}
+
+
+
+/* 滑动弹窗容器 */
+.slide-popup {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+}
+
+/* 矩形按钮样式 */
+.slide-button {
+    width: 50px;
+    height: 40px;
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    z-index: 1002;
+    position: relative;
+    overflow: hidden;
+}
+
+.slide-button:hover {
+    transform: translateX(5px);
+    box-shadow: 0 6px 20px rgba(52, 152, 219, 0.6);
+}
+
+/* 按钮移动状态 */
+.slide-button.button-moved {
+    transform: translateX(480px);
+}
+
+.slide-button.button-moved:hover {
+    transform: translateX(485px);
+}
+
+/* 按钮图标样式 */
+.icon {
+    display: inline-block;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+/* 按钮图标过渡动画 */
+.icon-slide-enter-active,
+.icon-slide-leave-active {
+    transition: all 0.3s ease;
+}
+
+.icon-slide-enter {
+    opacity: 0;
+    transform: translateX(-10px);
+}
+
+.icon-slide-enter-to {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.icon-slide-leave {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.icon-slide-leave-to {
+    opacity: 0;
+    transform: translateX(10px);
+}
+
+/* 滑动弹窗内容 */
+.slide-content {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 500px;
+    height: 100vh;
+    background: linear-gradient(135deg, #2c3e50, #34495e);
+    color: white;
+    box-shadow: 4px 0 25px rgba(0, 0, 0, 0.3);
+    z-index: 1001;
+    overflow-y: auto;
+    padding: 80px 20px 20px 20px;
+}
+
+/* 弹窗头部 */
+.slide-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.slide-header h3 {
+    margin: 0;
+    font-weight: 500;
+    font-size: 1.2em;
+    color: #ecf0f1;
+}
+
+/* 弹窗主体 */
+.slide-body {
+    margin-top: 20px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    margin-bottom: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+
+    img {
+        width: 20px;
+        height: 20px
+    }
+
+    span {
+        font-size: 20px;
+        margin-left: 10px
+    }
+}
+
+.menu-item:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #3498db;
+    transform: translateX(5px);
+}
+
+.menu-item-content {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+
+    img {
+        width: 14px;
+        height: 14px
+    }
+
+    span {
+        font-size: 14px;
+        margin-left: 6px
+    }
+}
+
+.menu-item-columns {
+    cursor: pointer;
+    width: 45%;
+    margin: 6px;
+    height: 24px;
+    line-height: 24px;
+    color: rgba(255, 255, 255, 1);
+    transition: all 0.3s ease;
+}
+
+.menu-item-columns:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #3498db;
+    transform: translateX(5px);
+}
+
+.menu-item-columns-span-none{
+    color: rgba(255, 255, 255, 0.5);
+    text-decoration:line-through;;
+}
+
+.menu-icon {
+    font-size: 1.2em;
+    margin-right: 15px;
+    width: 24px;
+    text-align: center;
+}
+
+/* 滑动弹窗过渡动画 */
+.slide-enter-active,
+.slide-leave-active {
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.slide-enter {
+    opacity: 0;
+    transform: translateX(-100%);
+}
+
+.slide-enter-to {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.slide-leave {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.slide-leave-to {
+    opacity: 0;
+    transform: translateX(-100%);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .slide-popup {
+        top: 15px;
+        left: 15px;
+    }
+
+    .slide-content {
+        width: 280px;
+    }
+
+    .slide-button.button-moved {
+        transform: translateX(260px);
+    }
+
+    .slide-button.button-moved:hover {
+        transform: translateX(265px);
+    }
+}
+
+@media (max-width: 480px) {
+    .slide-popup {
+        top: 10px;
+        left: 10px;
+    }
+
+    .slide-content {
+        width: 260px;
+    }
+
+    .slide-button.button-moved {
+        transform: translateX(240px);
+    }
+
+    .slide-button.button-moved:hover {
+        transform: translateX(245px);
+    }
+}
+
+/* 滚动条样式 */
+.slide-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.slide-content::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.slide-content::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 3px;
+}
+
+.slide-content::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
