@@ -689,8 +689,12 @@ export default {
       // 计算网格坐标
       const gridX = (clickX - offsetX) / this.scaledTileSize;
       const gridY = (clickY - offsetY) / this.scaledTileSize;
-      this.$message.success("横纵坐标:" + " " + gridX.toFixed(4) + "/" + gridY.toFixed(4));
-      navigator.clipboard.writeText(JSON.stringify(clickX + '/' + offsetY))
+      this.$message.success(
+        "横纵坐标:" + " " + gridX.toFixed(4) + "/" + gridY.toFixed(4)
+      );
+      navigator.clipboard.writeText(
+        JSON.stringify("[" + gridX.toFixed(4) + "," + gridY.toFixed(4) + "]")
+      );
     },
 
     // 全屏
