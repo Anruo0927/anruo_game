@@ -74,7 +74,7 @@
                 >
                   <img
                     :src="
-                      require(`@/assets/images/rocom/logo/${items.value}.png`)
+                      require(`@/assets/images/rocom/logo/content/${items.value}.png`)
                     "
                     alt=""
                   />
@@ -687,8 +687,8 @@ export default {
       const offsetY = baseOffsetY + this.offsetY;
 
       // 计算网格坐标
-      const gridX = (clickX - offsetX) / this.scaledTileSize;
-      const gridY = (clickY - offsetY) / this.scaledTileSize;
+      const gridX = (clickX - offsetX) / this.scaledTileSize / (this.currentResolution.gridCols/4);
+      const gridY = (clickY - offsetY) / this.scaledTileSize / (this.currentResolution.gridRows/4);
       this.$message.success(
         "横纵坐标:" + " " + gridX.toFixed(4) + "/" + gridY.toFixed(4)
       );
@@ -780,7 +780,7 @@ export default {
             console.warn(`标点图片加载失败: ${value}`);
             resolve();
           };
-          img.src = require(`@/assets/images/rocom/logo/${value}.png`);
+          img.src = require(`@/assets/images/rocom/logo/content/${value}.png`);
         });
       });
       await Promise.all(imagePromises);
