@@ -222,8 +222,9 @@ export default {
     togglePopup() {
       this.isOpen = !this.isOpen;
     },
+    // 点击空白处是否关闭
     closePopup() {
-      this.isOpen = false;
+      // this.isOpen = false;
     },
     initCanvas() {
       this.canvas = document.getElementById("gameCanvas");
