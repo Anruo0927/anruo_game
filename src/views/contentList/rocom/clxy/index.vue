@@ -58,12 +58,15 @@
           </div>
           <div class="slide-body">
             <div v-for="item in markers" :key="item.value">
-              <div class="menu-item">
+              <div class="menu-item" @click="handleClickTitle(item)" >
                 <img
+                  :class="item.value === 'mlzy'?'mlzy':null"
                   :src="require(`@/assets/images/rocom/logo/${item.value}.png`)"
                   alt=""
                 />
-                <span>{{ item.label }}</span>
+                <span
+                    :class="item.status ? '' : 'menu-item-columns-span-none'"
+                >{{ item.label }}</span>
               </div>
               <div class="menu-item-content">
                 <div
@@ -73,6 +76,7 @@
                   @click="columnsHandle(items)"
                 >
                   <img
+                    :class="item.value === 'mlzy'?'mlzy':null"
                     :src="
                       require(`@/assets/images/rocom/logo/content/${items.value}.png`)
                     "
@@ -80,7 +84,10 @@
                   />
                   <span
                     :class="items.status ? '' : 'menu-item-columns-span-none'"
-                    >{{ items.label }}</span
+                    >
+                      <span>{{ items.label }}</span>
+                      <span style="float:right">{{ items.children.length }}</span>
+                    </span
                   >
                 </div>
               </div>
@@ -149,7 +156,7 @@ export default {
       scale: 3,
       minScale: 2.0,
       maxScale: 20.0,
-      scaleStep: 0.1, // 步进倍率
+      scaleStep: 0.5, // 步进倍率
       panning: false,
       panStartX: 0,
       panStartY: 0,
@@ -781,6 +788,7 @@ export default {
             console.warn(`标点图片加载失败: ${value}`);
             resolve();
           };
+          console.log(value,'vvvv')
           img.src = require(`@/assets/images/rocom/logo/content/${value}.png`);
         });
       });
@@ -791,7 +799,8 @@ export default {
     flattenMarkers(data) {
       const markers = [];
       data.forEach((e) => {
-        markers.push(e.value);
+        // 无需取第一层（因为第一层不需要标点）
+        // markers.push(e.value);
         if (e.children) {
           e.children.forEach((el) => {
             markers.push(el.value);
@@ -807,6 +816,14 @@ export default {
       item.status = !item.status;
       this.drawMap();
     },
+
+    handleClickTitle(item){
+      item.status = !item.status;
+      item.children.forEach((e)=>{
+        e.status = item.status;
+      })
+      this.drawMap()
+    }
   },
 };
 </script>
