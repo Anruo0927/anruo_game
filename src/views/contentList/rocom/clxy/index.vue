@@ -57,26 +57,49 @@
             <h3>导航菜单</h3>
           </div>
           <div class="slide-body">
+            <div class="menu-show">
+              <div class="menu-show-false" @click="handleAllShow(false)">
+                全部隐藏
+              </div>
+              <div class="menu-show-true" @click="handleAllShow(true)">
+                全部显示
+              </div>
+            </div>
             <div v-for="item in markers" :key="item.value">
-              <div class="menu-item" @click="handleClickTitle(item)" >
+              <div class="menu-item" @click="handleClickTitle(item)">
                 <img
-                  :class="item.value === 'mlzy'?'mlzy':null"
+                  :class="item.value === 'mlzy' ? 'mlzy' : null"
                   :src="require(`@/assets/images/rocom/logo/${item.value}.png`)"
                   alt=""
                 />
                 <span
-                    :class="item.status ? '' : 'menu-item-columns-span-none'"
-                >{{ item.label }}</span>
+                  :class="item.status ? '' : 'menu-item-columns-span-none'"
+                  >{{ item.label }}</span
+                >
+                <div class="title-tooltip" v-if="item.remark">
+                  <el-tooltip>
+                    <template #content>
+                      <div class="tooltip-list">
+                        <p class="title1">{{item.remark}}</p>
+                        <p class="title2">{{item.remark2}}</p>
+                        <div v-for="itemUrl in item.urlInfo" :key="itemUrl">
+                          <span @click="handleUrl(itemUrl)">{{itemUrl.name}}（点击跳转）</span>
+                        </div>
+                      </div>
+                    </template>
+                    <i class="el-icon-info" />
+                  </el-tooltip>
+                </div>
               </div>
               <div class="menu-item-content">
                 <div
                   class="menu-item-columns"
                   v-for="items in item.children"
                   :key="items.value"
-                  @click="columnsHandle(items)"
+                  @click="columnsHandle(item, items)"
                 >
                   <img
-                    :class="item.value === 'mlzy'?'mlzy':null"
+                    :class="item.value === 'mlzy' ? 'mlzy' : null"
                     :src="
                       require(`@/assets/images/rocom/logo/content/${items.value}.png`)
                     "
@@ -84,11 +107,12 @@
                   />
                   <span
                     :class="items.status ? '' : 'menu-item-columns-span-none'"
-                    >
-                      <span>{{ items.label }}</span>
-                      <span style="float:right">{{ items.children.length }}</span>
-                    </span
                   >
+                    <span>{{ items.label }}</span>
+                    <span style="float: right">{{
+                      items.children.length
+                    }}</span>
+                  </span>
                 </div>
               </div>
             </div>
@@ -695,8 +719,14 @@ export default {
       const offsetY = baseOffsetY + this.offsetY;
 
       // 计算网格坐标
-      const gridX = (clickX - offsetX) / this.scaledTileSize / (this.currentResolution.gridCols/4);
-      const gridY = (clickY - offsetY) / this.scaledTileSize / (this.currentResolution.gridRows/4);
+      const gridX =
+        (clickX - offsetX) /
+        this.scaledTileSize /
+        (this.currentResolution.gridCols / 4);
+      const gridY =
+        (clickY - offsetY) /
+        this.scaledTileSize /
+        (this.currentResolution.gridRows / 4);
       this.$message.success(
         "横纵坐标:" + " " + gridX.toFixed(4) + "/" + gridY.toFixed(4)
       );
@@ -788,7 +818,7 @@ export default {
             console.warn(`标点图片加载失败: ${value}`);
             resolve();
           };
-          console.log(value,'vvvv')
+          console.log(value, "vvvv");
           img.src = require(`@/assets/images/rocom/logo/content/${value}.png`);
         });
       });
@@ -812,17 +842,37 @@ export default {
     },
 
     // 关闭开启点位
-    columnsHandle(item) {
-      item.status = !item.status;
+    columnsHandle(item, items) {
+      items.status = !items.status;
+      // 如果子菜单全部开启或关闭，父菜单跟随改变
+      if (allEqual(item.children)) {
+        item.status = item.children[0].status;
+      }
+      function allEqual(arr) {
+        return arr.every((val) => val.status === arr[0].status);
+      }
+
       this.drawMap();
     },
 
-    handleClickTitle(item){
+    handleClickTitle(item) {
       item.status = !item.status;
-      item.children.forEach((e)=>{
+      item.children.forEach((e) => {
         e.status = item.status;
-      })
-      this.drawMap()
+      });
+      this.drawMap();
+    },
+    handleAllShow(status) {
+      this.markers.forEach((e) => {
+        e.status = status;
+        e.children.forEach((el) => {
+          el.status = status;
+        });
+      });
+      this.drawMap();
+    },
+    handleUrl(itemUrl){
+      window.open(itemUrl.url, '_blank');
     }
   },
 };

@@ -3,6 +3,8 @@
         "label": "魔力之源",
         "value": "mlzy",
         "status": true,
+        "remark":"网页作者（安若）",
+        "urlInfo":[],
         "children": [
             {
                 "label": "风眠省",
@@ -28,6 +30,14 @@
         "label": "矿石",
         "value": "ks",
         "status": false,
+        "remark":"数据来源（安若）",
+        "remark2":"此网页数据为作者采矿的标点，可能与下列推荐博主攻略视频中的标点略有出入",
+        "urlInfo":[
+            {
+                "name":"毛线团喵",
+                "url":"https://www.bilibili.com/video/BV1bzCcBoEoL"
+            }
+        ],
         "children": [
             {
                 "label": "黄石榴石",
@@ -59,6 +69,8 @@
         "label": "精灵球材料",
         "value": "jlqcl",
         "status": false,
+        "remark":"数据来源：网页作者（安若）（未开发）",
+        "urlInfo":[],
         "children": [
             {
                 "label": "天使草",
@@ -270,6 +282,8 @@
         "label": "眠枭庇护所",
         "value": "mxbhs",
         "status": false,
+        "remark":"（注：风眠省与洛克里安各有一处未找到）",
+        "urlInfo":[],
         "children": [
             {
                 "label": "风眠省-大",
@@ -307,6 +321,21 @@
         "label": "眠枭之星",
         "value": "mxzx",
         "status": false,
+        "remark":"数据来源：B站博主（毛线团喵/不知明名）",
+        "urlInfo":[
+            {
+                "name":"毛线团喵 - 风眠省",
+                "url":"https://www.bilibili.com/video/BV1CesjzhEjK"
+            },
+            {
+                "name":"毛线团喵 - 洛克里安",
+                "url":"https://www.bilibili.com/video/BV18FyXBuEug"
+            },
+            {
+                "name":"不知明名 - 风眠省",
+                "url":"https://www.bilibili.com/video/BV11jxNzTEcA"
+            }
+        ],
         "children": [
             {
                 "label": "眠枭之星-蓝",
@@ -325,6 +354,39 @@
                 "value": "mxzxhdx",
                 "status": false,
                 "children": [[2.0925,2.1644],[2.1115,2.1524],[2.0595,2.1844],[2.0985,2.2984],[2.0895,2.3144],[2.1540,2.2719],[2.1820,2.2389]]
+            }
+        ]
+    },
+    {
+        "label": "秘境副本",
+        "value": "mjfb",
+        "status": false,
+        "remark":"数据来源：B站博主",
+        "remark2":"①《水晶屋》需要收集水晶球进入；《下水管道》需习得液化术进入；《大隐于市》需要找到酒馆里可疑的相册进入；《迷迷箱怪》需要激活地上的木箱；《幻影屋》需要从安妮商店整理物品后进入",
+        "urlInfo":[
+            {
+                "name":"凯游-Planktonic",
+                "url":"https://www.bilibili.com/video/BV1ycspz7EfC"
+            }
+        ],
+        "children":[
+            {
+                "label": "风眠省",
+                "value": "mjfbfms",
+                "status": false,
+                "children": [[1.0672,2.7719],[1.5659,2.3892],[0.6777,1.6143],[1.2758,1.1886],[0.7464,1.3630],[1.0469,1.8618],[1.3229,2.5568],[1.5040,1.6774],[0.8848,1.5940],[1.1213,1.5355]]
+            },
+            {
+                "label": "洛克里安",
+                "value": "mjfblkla",
+                "status": false,
+                "children": [[2.4374,2.8082],[1.6866,2.7956],[2.6675,2.0723],[2.4367,1.7426],[1.9692,1.9983],[2.5529,1.8333],[1.8929,1.3924],[2.8820,1.9128],[2.2164,2.3287],[1.9597,1.6704]]
+            },
+            {
+                "label": "洛克里安（地下）",
+                "value": "mjfblkladx",
+                "status": false,
+                "children": [[2.8088,2.2565],[2.4533,2.2800],[2.1498,2.5190],[2.4870,2.7410]]
             }
         ]
     }

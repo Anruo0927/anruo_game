@@ -257,28 +257,24 @@ body {
     color: #ecf0f1;
 }
 
-/* 弹窗主体 */
-.slide-body {
-    margin-top: 20px;
-}
-
 .menu-item {
     display: flex;
     align-items: center;
-    padding: 15px;
-    margin-bottom: 10px;
+    padding: 8px;
+    margin-bottom: 6px;
     background: rgba(255, 255, 255, 0.1);
     border-radius: 8px;
     cursor: pointer;
     transition: all 0.3s ease;
     border: 1px solid transparent;
+    position: relative;
 
     img {
         width: 20px;
         height: 20px
     }
 
-    .mlzy{
+    .mlzy {
         width: 20px;
         height: 24px
     }
@@ -286,6 +282,31 @@ body {
     span {
         font-size: 20px;
         margin-left: 10px
+    }
+
+    .title-tooltip {
+        position: absolute;
+        right: 20px;
+
+        i {
+            font-size: 24px;
+        }
+    }
+}
+
+.tooltip-list {
+    .title1{
+        font-size: 20px;
+        font-weight: 600;
+    }
+    .title2{
+        font-size: 16px;
+    }
+    span {
+        font-size: 14px;
+        cursor: pointer;
+        text-decoration: underline;
+        line-height: 24px;
     }
 }
 
@@ -305,7 +326,7 @@ body {
         height: 14px
     }
 
-    .mlzy{
+    .mlzy {
         width: 12px;
         height: 14px
     }
@@ -332,9 +353,42 @@ body {
     transform: translateX(5px);
 }
 
-.menu-item-columns-span-none{
+.menu-item-columns-span-none {
     color: rgba(255, 255, 255, 0.5);
-    text-decoration:line-through;;
+    text-decoration: line-through;
+    ;
+}
+
+.menu-show {
+    display: flex;
+    width: 250px;
+    height: 36px;
+    margin-bottom: 6px;
+    text-align: center;
+    line-height: 36px;
+
+    .menu-show-true {
+        width: 100px;
+        cursor: pointer;
+        margin-left: 50px;
+    }
+
+    .menu-show-false {
+        width: 100px;
+        cursor: pointer;
+    }
+
+    .menu-show-true:hover {
+        color: pink;
+        border: 1px solid pink;
+        transition: all 0.3s ease;
+    }
+
+    .menu-show-false:hover {
+        color: pink;
+        border: 1px solid pink;
+        transition: all 0.3s ease;
+    }
 }
 
 .menu-icon {
