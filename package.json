@@ -1,6 +1,6 @@
 {
-  "name": "book-element-admin",
-  "version": "0.1.0",
+  "name": "anruo-game",
+  "version": "0.0.1",
   "private": true,
   "scripts": {
     "dev": "vue-cli-service serve",
